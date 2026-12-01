@@ -84,7 +84,7 @@ export const AdminKycVerificationPage: FC<AdminKycVerificationPageProps> = ({
             }}
           >
             <LayoutDashboard size={18} className="nav-icon" />
-            <span>Panel de Administracion</span>
+            <span>Panel de Administración</span>
           </button>
 
           <button

@@ -2,6 +2,7 @@ import type { FC } from 'react';
 import { useRef } from 'react';
 import { ChevronLeft, ChevronRight, Sprout, Plus } from 'lucide-react';
 import type { CampaignStoryItem } from '../../../../shared/api/campaignsApi.ts';
+import { SafeImage, AvatarFallback } from '../../../../shared/components/SafeImage/SafeImage.tsx';
 import './StoriesTray.css';
 
 interface StoriesTrayProps {
@@ -120,22 +121,13 @@ export const StoriesTray: FC<StoriesTrayProps> = ({
               <div className="brotar-story-avatar-wrapper">
                 <div className="brotar-story-ring">
                   <div className="brotar-story-avatar-inner">
-                    {avatarUrl ? (
-                      <img
-                        src={avatarUrl}
-                        alt={rawName}
-                        className="brotar-story-img"
-                        loading="lazy"
-                        onError={(e) => {
-                          // Fallback to placeholder if image fails
-                          (e.target as HTMLElement).style.display = 'none';
-                        }}
-                      />
-                    ) : (
-                      <div className="brotar-story-placeholder">
-                        <Sprout size={20} className="brotar-story-fallback-icon" />
-                      </div>
-                    )}
+                    <SafeImage
+                      src={avatarUrl}
+                      alt={rawName}
+                      className="brotar-story-img"
+                      loading="lazy"
+                      fallback={<AvatarFallback name={rawName} className="brotar-story-placeholder" />}
+                    />
                   </div>
                 </div>
                 {story.progressPercentage >= 100 && (

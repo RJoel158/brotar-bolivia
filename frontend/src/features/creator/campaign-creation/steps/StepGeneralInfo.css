@@ -35,7 +35,7 @@
 .step-general-info__form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .step-general-info__field {

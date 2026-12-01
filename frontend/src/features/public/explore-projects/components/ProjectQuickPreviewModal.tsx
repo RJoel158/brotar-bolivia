@@ -7,6 +7,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { Button, formatCurrency, formatPercentage } from '../../../../shared/index.ts';
+import { SafeImage, CampaignCoverFallback } from '../../../../shared/components/SafeImage/SafeImage.tsx';
 import type { CampaignResponse } from '../../../../shared/api/campaignsApi.ts';
 import './ProjectQuickPreviewModal.css';
 
@@ -46,13 +47,17 @@ export const ProjectQuickPreviewModal: FC<ProjectQuickPreviewModalProps> = ({
         </button>
 
         <div className="quick-preview-cover">
-          {campaign.coverImageUrl ? (
-            <img src={campaign.coverImageUrl} alt={campaign.title} />
-          ) : (
-            <div className="quick-preview-cover__placeholder">
-              <Sprout size={48} />
-            </div>
-          )}
+          <SafeImage
+            src={campaign.coverImageUrl}
+            alt={campaign.title}
+            fallback={
+              <CampaignCoverFallback
+                category={campaign.category}
+                label={campaign.category}
+                className="quick-preview-cover__placeholder"
+              />
+            }
+          />
           <span className="quick-preview-category-badge">
             <Sprout size={13} />
             {campaign.category}

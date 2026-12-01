@@ -22,6 +22,7 @@ import {
   ClipboardList,
 } from 'lucide-react';
 import { formatCurrency, formatPercentage } from '../../../shared/index.ts';
+import { SafeImage, CampaignCoverFallback } from '../../../shared/components/SafeImage/SafeImage.tsx';
 import type { CampaignResponse, CampaignUpdateItem } from '../../../shared/api/campaignsApi.ts';
 import { campaignsApi } from '../../../shared/api/campaignsApi.ts';
 import { CAMPAIGN_STATUS_LABELS } from '../campaignStatusLabels.ts';
@@ -169,18 +170,18 @@ export const CampaignDetailView: FC<CampaignDetailViewProps> = ({
           <div className="brotar-detail-main">
             {/* Hero Cover Card */}
             <div className="brotar-detail-media-card">
-              {campaign.coverImageUrl ? (
-                <img
-                  src={campaign.coverImageUrl}
-                  alt={campaign.title}
-                  className="brotar-detail-cover-img"
-                />
-              ) : (
-                <div className="brotar-detail-media-placeholder">
-                  <Sprout size={48} />
-                  <span>Campaña Verde Brotar</span>
-                </div>
-              )}
+              <SafeImage
+                src={campaign.coverImageUrl}
+                alt={campaign.title}
+                className="brotar-detail-cover-img"
+                fallback={
+                  <CampaignCoverFallback
+                    category={campaign.category}
+                    label="Campaña Verde Brotar"
+                    className="brotar-detail-media-placeholder"
+                  />
+                }
+              />
 
               <span className="brotar-detail-category-badge">
                 <Sprout size={14} />

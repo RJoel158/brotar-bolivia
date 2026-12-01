@@ -4,13 +4,13 @@ import {
   Bookmark,
   Share2,
   CheckCircle2,
-  Sprout,
   Users,
   ArrowRight,
   Heart,
 } from 'lucide-react';
 import type { SocialFeedPost as SocialFeedPostType } from '../../../../shared/api/campaignsApi.ts';
 import { formatCurrency } from '../../../../shared/index.ts';
+import { SafeImage, CampaignCoverFallback, AvatarFallback } from '../../../../shared/components/SafeImage/SafeImage.tsx';
 import './SocialFeedPost.css';
 
 interface SocialFeedPostProps {
@@ -97,25 +97,18 @@ export const SocialFeedPost: FC<SocialFeedPostProps> = ({
     ? post.body
     : `${post.body.slice(0, 180)}…`;
 
-  const coverSrc = post.imageUrl || 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&auto=format&fit=crop&q=80';
-
   return (
     <article className="brotar-feed-card">
       {/* Post Header */}
       <header className="brotar-feed-header">
         <div className="brotar-feed-header-left">
           <div className="brotar-feed-avatar-wrap">
-            {post.creator.avatarUrl ? (
-              <img
-                src={post.creator.avatarUrl}
-                alt={post.creator.fullName}
-                className="brotar-feed-avatar-img"
-              />
-            ) : (
-              <div className="brotar-feed-avatar-fallback">
-                <Sprout size={16} />
-              </div>
-            )}
+            <SafeImage
+              src={post.creator.avatarUrl}
+              alt={post.creator.fullName}
+              className="brotar-feed-avatar-img"
+              fallback={<AvatarFallback name={post.creator.fullName} className="brotar-feed-avatar-fallback" />}
+            />
           </div>
           <div className="brotar-feed-meta">
             <div className="brotar-feed-creator-row">
@@ -145,11 +138,17 @@ export const SocialFeedPost: FC<SocialFeedPostProps> = ({
 
       {/* Post Media with Double Tap Favorite */}
       <div className="brotar-feed-media-container" onDoubleClick={handleDoubleTap}>
-        <img
-          src={coverSrc}
+        <SafeImage
+          src={post.imageUrl}
           alt={post.title}
           className="brotar-feed-media-img"
           loading="lazy"
+          fallback={
+            <CampaignCoverFallback
+              category={post.campaignCategory}
+              label={post.campaignTitle}
+            />
+          }
         />
 
         {/* Floating Sprout Heart Animation on Double Tap */}

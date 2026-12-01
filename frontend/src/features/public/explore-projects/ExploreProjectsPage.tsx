@@ -21,6 +21,7 @@ import { ProjectQuickPreviewModal } from './components/ProjectQuickPreviewModal.
 import { useAuth } from '../../auth/context/useAuth.ts';
 import { useToast } from '../../../shared/context/ToastContext.tsx';
 import { useCampaignBookmarks } from '../../campaigns/hooks/useCampaignBookmarks.ts';
+import { SafeImage, CampaignCoverFallback } from '../../../shared/components/SafeImage/SafeImage.tsx';
 import './ExploreProjectsPage.css';
 
 export interface ExploreProjectsPageProps {
@@ -258,18 +259,19 @@ export const ExploreProjectsPage: FC<ExploreProjectsPageProps> = ({
                     >
                       {/* Media Image */}
                       <div className="brotar-project-card__media">
-                        {camp.coverImageUrl ? (
-                          <img
-                            src={camp.coverImageUrl}
-                            alt={camp.title}
-                            loading="lazy"
-                            className="brotar-project-card__img"
-                          />
-                        ) : (
-                          <div className="brotar-project-card__placeholder">
-                            <Sprout size={36} />
-                          </div>
-                        )}
+                        <SafeImage
+                          src={camp.coverImageUrl}
+                          alt={camp.title}
+                          loading="lazy"
+                          className="brotar-project-card__img"
+                          fallback={
+                            <CampaignCoverFallback
+                              category={camp.category}
+                              label={categoryLabel}
+                              className="brotar-project-card__placeholder"
+                            />
+                          }
+                        />
 
                         <div className="brotar-project-card__overlay">
                           <span className="brotar-project-card__category-badge">

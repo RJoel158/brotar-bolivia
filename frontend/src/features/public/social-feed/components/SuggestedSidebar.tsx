@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 import { ArrowRight, TrendingUp, ShieldCheck } from 'lucide-react';
 import type { CampaignResponse } from '../../../../shared/api/campaignsApi.ts';
+import { SafeImage, CampaignCoverFallback } from '../../../../shared/components/SafeImage/SafeImage.tsx';
 import './SuggestedSidebar.css';
 
 interface SuggestedSidebarProps {
@@ -47,13 +48,17 @@ export const SuggestedSidebar: FC<SuggestedSidebarProps> = ({
                   className="brotar-sidebar-campaign-item"
                   onClick={() => onSelectCampaign(campaign.id)}
                 >
-                  <img
-                    src={
-                      campaign.coverImageUrl ||
-                      'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=300&auto=format&fit=crop&q=80'
-                    }
+                  <SafeImage
+                    src={campaign.coverImageUrl}
                     alt={campaign.title}
                     className="brotar-sidebar-campaign-thumb"
+                    fallback={
+                      <CampaignCoverFallback
+                        category={campaign.category}
+                        compact
+                        className="brotar-sidebar-campaign-thumb"
+                      />
+                    }
                   />
                   <div className="brotar-sidebar-campaign-info">
                     <span className="brotar-sidebar-campaign-title">

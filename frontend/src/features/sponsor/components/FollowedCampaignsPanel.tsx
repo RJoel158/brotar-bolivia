@@ -2,6 +2,7 @@ import type { FC } from 'react';
 import { useCallback, useEffect, useState } from 'react';
 import { Bookmark, ExternalLink } from 'lucide-react';
 import { Card, Button } from '../../../shared/index.ts';
+import { SafeImage, CampaignCoverFallback } from '../../../shared/components/SafeImage/SafeImage.tsx';
 import {
   campaignsApi,
   type CampaignBookmarkItem,
@@ -112,15 +113,17 @@ export const FollowedCampaignsPanel: FC<FollowedCampaignsPanelProps> = ({
         <ul className="brotar-followed-list">
           {items.map((item) => (
             <li key={item.id} className="brotar-followed-item">
-              {item.campaignCoverImageUrl ? (
-                <img
-                  src={item.campaignCoverImageUrl}
-                  alt=""
-                  className="brotar-followed-item__cover"
-                />
-              ) : (
-                <div className="brotar-followed-item__cover brotar-followed-item__cover--empty" />
-              )}
+              <SafeImage
+                src={item.campaignCoverImageUrl}
+                alt=""
+                className="brotar-followed-item__cover"
+                fallback={
+                  <CampaignCoverFallback
+                    compact
+                    className="brotar-followed-item__cover"
+                  />
+                }
+              />
               <div className="brotar-followed-item__body">
                 <button
                   type="button"

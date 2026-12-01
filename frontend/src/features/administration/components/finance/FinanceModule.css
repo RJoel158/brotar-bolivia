@@ -313,7 +313,7 @@
 }
 
 .brotar-finance__table thead th {
-  padding: 14px 16px;
+  padding: 12px 12px;
   background: var(--brotar-page-bg);
   color: var(--brotar-text-secondary);
   font-size: 0.7rem;
@@ -325,7 +325,7 @@
 }
 
 .brotar-finance__table tbody td {
-  padding: 16px;
+  padding: 12px 12px;
   border-top: 1px solid var(--brotar-border);
   vertical-align: middle;
 }

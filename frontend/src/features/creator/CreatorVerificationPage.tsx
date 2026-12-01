@@ -47,8 +47,7 @@ export const CreatorVerificationPage: FC<CreatorVerificationPageProps> = ({
           <p className="creator-verify__eyebrow">Cumplimiento</p>
           <h1 className="creator-verify__title">Centro de Verificación</h1>
           <p className="creator-verify__subtitle">
-            Completa y consulta el estado KYC de tu cuenta. Es el mismo flujo de verificación
-            existente; no se inventan datos adicionales.
+            Completa y consulta el estado de verificación de identidad (KYC) de tu cuenta.
           </p>
           {onReturnToWizard ? (
             <div className="creator-verify__return">

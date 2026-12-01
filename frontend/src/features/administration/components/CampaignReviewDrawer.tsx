@@ -3,7 +3,6 @@ import {
   CheckCircle2,
   Clock,
   History,
-  ImageOff,
   MapPin,
   ShieldCheck,
   Sprout,
@@ -21,6 +20,7 @@ import {
   type CampaignStatus,
 } from '../../../shared/api/campaignsApi.ts';
 import { Button } from '../../../shared/components/Button.tsx';
+import { SafeImage, CampaignCoverFallback } from '../../../shared/components/SafeImage/SafeImage.tsx';
 import { formatCurrency, formatPercentage } from '../../../shared/index.ts';
 import { getApiErrorMessage } from '../../auth/utils/getApiErrorMessage.ts';
 import { CAMPAIGN_STATUS_LABELS } from '../../campaigns/campaignStatusLabels.ts';
@@ -369,16 +369,19 @@ export const CampaignReviewDrawer: FC<CampaignReviewDrawerProps> = ({
           <div className="slide-over-body campaign-review-body">
             <section className="campaign-review-section">
               <div className="detail-section-title">Portada</div>
-              {campaign.coverImageUrl ? (
-                <div className="campaign-review-cover">
-                  <img src={campaign.coverImageUrl} alt={`Portada de ${campaign.title}`} />
-                </div>
-              ) : (
-                <div className="campaign-review-cover campaign-review-cover--empty">
-                  <ImageOff size={28} />
-                  <span>Sin imagen de portada</span>
-                </div>
-              )}
+              <div className="campaign-review-cover">
+                <SafeImage
+                  src={campaign.coverImageUrl}
+                  alt={`Portada de ${campaign.title}`}
+                  fallback={
+                    <CampaignCoverFallback
+                      category={campaign.category}
+                      label="Sin imagen de portada"
+                      className="campaign-review-cover--empty"
+                    />
+                  }
+                />
+              </div>
             </section>
 
             <section className="campaign-review-section">

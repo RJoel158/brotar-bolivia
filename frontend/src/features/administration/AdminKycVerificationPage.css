@@ -5,11 +5,13 @@
 
 /* 1. Main Root Workspace Layout */
 .brotar-admin-fullscreen {
-  width: 100vw;
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   margin: 0;
   padding: 0;
   background-color: #f0f4f2;
+  overflow-x: hidden;
 }
 
 .brotar-admin-workspace {
@@ -538,8 +540,8 @@
 }
 
 .verification-table th {
-  padding: 18px 28px;
-  font-size: 0.86rem;
+  padding: 14px 16px;
+  font-size: 0.84rem;
   font-weight: 700;
   color: #475569;
   background-color: #f8fafc;
@@ -591,8 +593,8 @@
 }
 
 .verification-row td {
-  padding: 18px 28px;
-  font-size: 0.94rem;
+  padding: 14px 16px;
+  font-size: 0.9rem;
   color: #1e293b;
   vertical-align: middle;
 }
@@ -1526,8 +1528,8 @@
    ========================================================================== */
 .dashboard-stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
   padding: 0 36px 32px 36px;
 }
 
@@ -1594,8 +1596,23 @@
 
 .shortcuts-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 16px;
+}
+
+@media (max-width: 767px) {
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr;
+    padding: 0 16px 20px 16px;
+  }
+
+  .dashboard-shortcuts-section {
+    padding: 0 16px 24px 16px;
+  }
+
+  .shortcuts-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .shortcut-card {

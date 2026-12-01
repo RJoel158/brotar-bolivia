@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import { Card, Button, formatCurrency } from '../../shared/index.ts';
+import { SafeImage, CampaignCoverFallback } from '../../shared/components/SafeImage/SafeImage.tsx';
 import { useCampaignCatalog } from '../../shared/hooks/useCampaignCatalog.ts';
 
 export interface CampaignsPageProps {
@@ -29,15 +30,17 @@ export const CampaignsPage: FC<CampaignsPageProps> = ({ onSelectCampaign }) => {
           const currency = campaign.currency || 'BOB';
           return (
             <Card key={campaign.id} padding="lg" className="campaign-card">
-              {campaign.coverImageUrl ? (
-                <img
-                  src={campaign.coverImageUrl}
-                  alt=""
-                  style={{ width: '100%', maxHeight: 160, objectFit: 'cover', borderRadius: 8 }}
-                />
-              ) : (
-                <div className="campaign-tag">Sin portada</div>
-              )}
+              <SafeImage
+                src={campaign.coverImageUrl}
+                alt=""
+                style={{ width: '100%', maxHeight: 160, objectFit: 'cover', borderRadius: 8 }}
+                fallback={
+                  <CampaignCoverFallback
+                    category={campaign.category}
+                    label={campaign.category}
+                  />
+                }
+              />
               <div className="campaign-tag">{campaign.category}</div>
               <h3>{campaign.title}</h3>
               <p>{campaign.shortSummary || 'Campaña publicada en Brotar.'}</p>

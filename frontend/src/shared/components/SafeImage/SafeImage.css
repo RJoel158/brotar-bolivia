@@ -1,0 +1,75 @@
+.brotar-cover-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #e7f0e3 0%, #d2e4cb 55%, #bfd7b7 100%);
+  color: #0e4b34;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.brotar-cover-fallback::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(14, 75, 52, 0.08) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  pointer-events: none;
+}
+
+.brotar-cover-fallback__badge {
+  position: relative;
+  z-index: 1;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(14, 75, 52, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0e4b34;
+  box-shadow: 0 4px 12px rgba(14, 75, 52, 0.08);
+}
+
+.brotar-cover-fallback--compact {
+  min-height: 0;
+  padding: 6px;
+  gap: 0;
+}
+
+.brotar-cover-fallback--compact .brotar-cover-fallback__badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.brotar-cover-fallback__label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1c533c;
+  letter-spacing: 0.01em;
+}
+
+.brotar-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #dff0d8 0%, #c1dec0 100%);
+  color: #0e4b34;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: inherit;
+}

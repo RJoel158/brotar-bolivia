@@ -54,10 +54,14 @@
 
 .brotar-input__helper {
   font-size: 0.8rem;
+  line-height: 1.4;
+  margin: 0;
   color: var(--brotar-text-secondary);
 }
 
 .brotar-input__error {
   font-size: 0.8rem;
+  line-height: 1.4;
+  margin: 0;
   color: var(--brotar-error);
 }
