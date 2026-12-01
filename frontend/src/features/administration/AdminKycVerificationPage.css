@@ -1601,6 +1601,10 @@
 }
 
 @media (max-width: 767px) {
+  .card-header-intro {
+    padding: 20px 16px 16px 16px;
+  }
+
   .dashboard-stats-grid {
     grid-template-columns: 1fr;
     padding: 0 16px 20px 16px;

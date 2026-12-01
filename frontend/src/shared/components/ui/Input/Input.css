@@ -3,6 +3,11 @@
   flex-direction: column;
   gap: 6px;
   width: 100%;
+  height: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 0;
 }
 
 .brotar-input__label {

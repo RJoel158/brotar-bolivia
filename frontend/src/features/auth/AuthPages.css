@@ -286,7 +286,7 @@
   color: var(--auth-primary);
 }
 
-.brotar-input {
+input.brotar-input {
   width: 100%;
   height: 46px;
   padding: 0 1rem;
@@ -321,16 +321,16 @@
   border: 0 !important;
 }
 
-.brotar-input::placeholder {
+input.brotar-input::placeholder {
   color: #a39e93;
   font-size: 0.875rem;
 }
 
-.brotar-input:hover {
+input.brotar-input:hover {
   border-color: var(--auth-input-border-hover);
 }
 
-.brotar-input:focus {
+input.brotar-input:focus {
   background: #ffffff;
   border-color: var(--auth-primary);
   box-shadow: 0 0 0 3px rgba(21, 62, 45, 0.08);
@@ -573,7 +573,7 @@
     margin-bottom: 24px;
   }
 
-  .brotar-input {
+  input.brotar-input {
     font-size: 1rem;
   }
 
