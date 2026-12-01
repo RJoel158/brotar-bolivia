@@ -300,11 +300,11 @@ input.brotar-input {
   font-family: inherit;
 }
 
-.brotar-input--with-icon {
+input.brotar-input.brotar-input--with-icon {
   padding-left: 2.65rem;
 }
 
-.brotar-input--with-toggle {
+input.brotar-input.brotar-input--with-toggle {
   padding-right: 2.75rem;
 }
 
